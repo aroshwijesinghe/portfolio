@@ -1,196 +1,139 @@
-# Portfolio - Arosh Nimantha Wijesinghe
+# Arosh Wijesinghe — Portfolio
 
-A modern, interactive React portfolio showcasing projects, skills, and experience in AI/ML and Full-Stack Development.
+Interactive personal site for an AI undergraduate at the University of Moratuwa: projects, skills, credentials, and a contact form.
 
-## 📋 Project Structure
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-000000?logo=vercel&logoColor=white)](https://portfoilo-ruddy-two.vercel.app)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-JSX-F7DF1E?logo=javascript&logoColor=black)
+![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-```
-portfolio/
-├── public/                 # Static files, favicon, manifest
-├── src/
-│   ├── components/         # Reusable React components
-│   ├── pages/              # Page components
-│   ├── styles/             # CSS/SCSS stylesheets
-│   ├── assets/
-│   │   ├── images/         # Project images, screenshots
-│   │   └── icons/          # Icon files
-│   ├── data/               # Configuration data (profile, projects, skills)
-│   ├── utils/              # Utility functions and helpers
-│   ├── App.jsx             # Main App component
-│   ├── index.jsx           # React entry point
-│   └── index.css            # Global styles
-├── .gitignore
-├── package.json            # Project dependencies
-├── README.md               # This file
-└── vite.config.js          # Build configuration (if using Vite)
-```
+**Live demo:** [portfoilo-ruddy-two.vercel.app](https://portfoilo-ruddy-two.vercel.app)
 
-## 🚀 Prerequisites
+## What it does
 
-Before you begin, ensure you have the following installed on your system:
+This is the source for [Arosh Nimantha Wijesinghe](https://github.com/aroshwijesinghe)'s personal portfolio. It is a single-page React app for a third-year BSc (Hons) Artificial Intelligence student at the University of Moratuwa. Visitors can read a short bio, scan a skill list, open featured projects, download a CV, and send a message.
 
-- **Node.js** (v14.0.0 or higher) - [Download](https://nodejs.org/)
-- **npm** (v6.0.0 or higher) - Comes with Node.js
-- **Git** (optional, for version control) - [Download](https://git-scm.com/)
+Profile copy, skills, projects, education, certifications, leadership notes, and references all live in `src/App.jsx`.
 
-## 📦 Installation
+## Screenshots
 
-### Step 1: Navigate to the Project Directory
+| Hero | Projects |
+| --- | --- |
+| ![Hero with portrait, intro, and call-to-action buttons](public/projects/portfolio-hero.png) | ![Projects section with expandable project cards](public/projects/portfolio-projects.png) |
+
+## Key features
+
+- Single-page layout: Home, About, Skills, Projects, Credentials, and Contact
+- Typing headline and GSAP split-text intros
+- Dark glassmorphism UI with a canvas particle background and a mouse-reactive glow
+- Expandable project cards, image galleries, and a screenshot preview
+- Progressive images that show a WebP thumbnail before the full asset
+- Contact form delivered with EmailJS, plus one-click copy for email and phone
+- Downloadable CV (`public/cv.pdf`)
+- Responsive layout with a mobile navigation menu
+- Hosted on Vercel
+
+The projects section currently features PredictiX, Smart Chair, a river water-level regression study, RAGLab, BulkThreads, Money Balancing, this portfolio, Timeline Studio, Tummy Boy, and Space Odyssey.
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| UI | React 18 |
+| Build | Vite 5 |
+| Motion | GSAP (`gsap`, `@gsap/react`) |
+| Contact | EmailJS (`@emailjs/browser`) |
+| Images | WebP thumbnails via `scripts/generate-thumbnails.py` |
+| Hosting | Vercel (`vercel.json`) |
+
+## Getting started
+
+**Requirements:** Node.js 18 or newer (npm is included).
 
 ```bash
-cd "path/to/ml project/portfoilo"
-```
-
-### Step 2: Install Dependencies
-
-```bash
+git clone https://github.com/aroshwijesinghe/portfolio.git
+cd portfolio
 npm install
-```
-
-This command reads `package.json` and installs all required packages.
-
-## 🏃 Running the Portfolio
-
-### Development Mode
-
-To run the portfolio locally with hot reload:
-
-```bash
-npm start
-```
-
-Or if using Vite:
-
-```bash
 npm run dev
 ```
 
-The portfolio will automatically open in your browser at `http://localhost:3000` (or `http://localhost:5173` for Vite).
+Vite serves the site at [http://localhost:3000](http://localhost:3000) and opens a browser. `vite.config.js` sets `server.port` to `3000` and `open` to `true`. `npm start` runs the same dev server.
 
-### Production Build
-
-To create an optimized production build:
+### Production build
 
 ```bash
 npm run build
-```
-
-This generates a `build/` or `dist/` folder with optimized files ready for deployment.
-
-### Preview Production Build
-
-To preview the production build locally:
-
-```bash
 npm run preview
 ```
 
-## 🛠️ Project Setup Guide
+`npm run build` writes the production bundle to `dist/`. `npm run preview` serves that folder locally (Vite's default preview port is 4173).
 
-### 1. Configure Your Profile
-- Edit your profile information in `src/data/profile.js` or directly in the main component
-- Update name, email, social links, and bio
+### Scripts
 
-### 2. Add Your Projects
-- Create project data in `src/data/projects.js`
-- Add project images to `src/assets/images/`
-- Include descriptions, technologies used, and live links
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the Vite dev server |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Serve the production build locally |
 
-### 3. Update Skills
-- Modify skills list in `src/data/skills.js`
-- Add relevant programming languages, frameworks, and tools
+### Edit the site content
 
-### 4. Customize Styling
-- Edit global styles in `src/index.css`
-- Component-specific styles are in `src/styles/`
-- Update colors, fonts, and layout as needed
+Update these objects at the top of `src/App.jsx`:
 
-### 5. Add Your Assets
-- Place profile picture in `src/assets/images/`
-- Add project screenshots in `src/assets/images/`
-- Store icons in `src/assets/icons/`
+- `PROFILE` — name, bio, university, email, phone, GitHub, and LinkedIn
+- `SKILLS` — groups shown in the Tech Stack section
+- `PROJECTS` — titles, write-ups, tech tags, images, and links
+- `EDUCATION`, `CERTIFICATIONS`, `LEADERSHIP_ACTIVITIES`, and `REFERENCES`
 
-## 📱 Features
+Put project screenshots in `public/projects/`. The hero portrait and CV live in `public/` (`profile-cutout.webp`, `cv.pdf`).
 
-- ✨ Modern, responsive design
-- 🎨 Customizable color schemes
-- 📊 Skills and expertise showcase
-- 🚀 Project portfolio section
-- 📧 Contact information
-- 🔗 Social media links
-- 📱 Mobile-friendly layout
+To regenerate WebP thumbnails after adding images (the script imports Pillow):
 
-## 🔧 Available Scripts
-
-| Script | Command | Purpose |
-|--------|---------|---------|
-| Start | `npm start` | Run development server |
-| Build | `npm run build` | Create production build |
-| Preview | `npm run preview` | Preview production build |
-| Lint | `npm run lint` | Check code quality (if configured) |
-
-## 📝 Environment Variables
-
-If your project requires environment variables, create a `.env` file in the root directory:
-
-```
-REACT_APP_API_URL=your_api_url
-REACT_APP_VERSION=1.0.0
-```
-
-## 🌐 Deployment
-
-### Deploy to Vercel (Recommended)
-1. Push your code to GitHub
-2. Go to [vercel.com](https://vercel.com/)
-3. Import your GitHub repository
-4. Click "Deploy"
-
-### Deploy to Netlify
-1. Push your code to GitHub
-2. Go to [netlify.com](https://netlify.com/)
-3. Connect your repository
-4. Click "Deploy site"
-
-### Deploy to GitHub Pages
 ```bash
-npm run build
-npm run deploy
+pip install pillow
+python scripts/generate-thumbnails.py
 ```
 
-## 🐛 Troubleshooting
+## Project structure
 
-### Issue: `npm install` fails
-**Solution:** Delete `node_modules` folder and `package-lock.json`, then run `npm install` again
-
-### Issue: Port 3000 already in use
-**Solution:** Use a different port:
-```bash
-PORT=3001 npm start
+```
+portfolio/
+├── index.html                 # Document shell and meta description
+├── package.json               # Scripts and dependencies
+├── vite.config.js             # Vite + React, dev server on port 3000
+├── vercel.json                # Cache headers for the Vercel deploy
+├── public/
+│   ├── cv.pdf
+│   ├── profile-cutout.webp    # Hero portrait
+│   ├── projects/              # Project screenshots
+│   └── projects/thumbs/       # Generated WebP thumbnails
+├── scripts/
+│   └── generate-thumbnails.py
+└── src/
+    ├── index.jsx              # React entry
+    ├── App.jsx                # Layout, content, and interactions
+    ├── index.css
+    └── components/
+        ├── SplitText.jsx      # GSAP character animation
+        ├── ProgressiveImage.jsx
+        ├── Particles.jsx      # WebGL particles (OGL)
+        └── LightPillar.jsx    # WebGL background effect
 ```
 
-### Issue: Changes not reflecting
-**Solution:** Clear browser cache or do a hard refresh (Ctrl+Shift+R)
+## Deployment
 
-## 📚 Useful Resources
+The live site is [portfoilo-ruddy-two.vercel.app](https://portfoilo-ruddy-two.vercel.app). `vercel.json` caches hashed files under `/assets/` for a year and sets `must-revalidate` on every other path. Publishing is the connected Vercel project: push to the linked branch and Vercel builds with `npm run build`.
 
-- [React Documentation](https://react.dev/)
-- [Create React App Docs](https://create-react-app.dev/)
-- [Vite Documentation](https://vitejs.dev/)
-- [npm Documentation](https://docs.npmjs.com/)
-- [Tailwind CSS](https://tailwindcss.com/) (if using Tailwind)
+## License
 
-## 📄 License
+This project is released under the [MIT License](LICENSE). Copyright (c) 2026 Arosh Wijesinghe.
 
-This project is open source and available under the MIT License.
+## Contact
 
-## 💬 Contact
-
-For questions or suggestions, reach out at:
-- Email: aroshnimantha386@gmail.com
+- Email: [aroshwijesingha@gmail.com](mailto:aroshwijesingha@gmail.com) (shown on the site)
+- Email: [aroshnimantha386@gmail.com](mailto:aroshnimantha386@gmail.com)
 - GitHub: [github.com/aroshwijesinghe](https://github.com/aroshwijesinghe)
 - LinkedIn: [linkedin.com/in/arosh-wijesinghe](https://www.linkedin.com/in/arosh-wijesinghe-078423341/)
-
----
-
-**Happy coding!** 🎉
